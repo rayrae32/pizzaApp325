@@ -1,0 +1,29 @@
+@page "/get-pizza"
+@using App325.Service
+@using System.Linq
+@inject PizzaService PizzaService
+
+<h3>Pizza Menu</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price (₦)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pizza in PizzaService.GetPizzas())
+        {
+            <tr>
+                <td>@pizza.Name</td>
+                <td>₦@pizza.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <strong>Total Menu Value:</strong>
+    ₦@PizzaService.GetPizzas().Sum(p => p.Price)
+</p>
